@@ -1,0 +1,18 @@
+# 민감 정보 (비밀번호 등)
+.env
+.env.*
+!.env.example
+
+# Gradle / 빌드 산출물
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS / 로그
+.DS_Store
+*.log

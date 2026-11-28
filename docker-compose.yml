@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    image: starterkit-app
+    # .env의 값(DB_USERNAME, DB_PASSWORD 등)을 컨테이너 환경변수로 주입
+    env_file: .env
+    environment:
+      # 컨테이너 안에서 호스트(로컬 MySQL)에 접속하기 위한 주소로 덮어쓰기
+      DB_HOST: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${SERVER_PORT:-8088}:${SERVER_PORT:-8088}"
